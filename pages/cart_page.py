@@ -4,7 +4,7 @@ import config
 
 
 class CartPage(BasePage):
-    CART_ITEMS = (By.CSS_SELECTOR, ".header-cart__counter, [class*='cart'] [class*='counter']")
+    CART_ITEMS = (By.CSS_SELECTOR, "span.header-cart__counter")
     ITEM_NAME = (By.CSS_SELECTOR, ".product__description__name datalayer-click")
     ITEM_QUANTITY = (By.CSS_SELECTOR, ".product__quantity__value number--source")
     EMPTY_CART = (By.CSS_SELECTOR, "p.empty-cart__paragraph")
@@ -14,8 +14,8 @@ class CartPage(BasePage):
         self.open(config.CART_URL)
         return self
 
-    def get_items_count(self) -> str:
-        return self.driver.find_element(*self.CART_ITEMS).text.strip()
+    def get_header_counter_text(self) -> str:
+        return self.find(self.CART_ITEMS).text.strip()
 
     def get_first_item_name(self) -> str:
         return self.find(self.ITEM_NAME).text.strip()
