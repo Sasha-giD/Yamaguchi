@@ -15,7 +15,7 @@ class CartPage(BasePage):
         return self
 
     def get_items_count(self) -> str:
-        return self.driver.find_elements(*self.CART_ITEMS).text.strip()
+        return self.driver.find_element(*self.CART_ITEMS).text.strip()
 
     def get_first_item_name(self) -> str:
         return self.find(self.ITEM_NAME).text.strip()
