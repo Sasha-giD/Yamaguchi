@@ -5,8 +5,8 @@ import config
 
 class CartPage(BasePage):
     CART_ITEMS = (By.CSS_SELECTOR, "span.header-cart__counter")
-    ITEM_NAME = (By.CSS_SELECTOR, ".product__description__name datalayer-click")
-    ITEM_QUANTITY = (By.CSS_SELECTOR, ".product__quantity__value number--source")
+    ITEM_NAME = (By.CSS_SELECTOR, "a.product__description__name datalayer-click")
+    ITEM_QUANTITY = (By.CSS_SELECTOR, "div.product__quantity__value number--source")
     EMPTY_CART = (By.CSS_SELECTOR, "p.empty-cart__paragraph")
     REMOVE_BUTTON = (By.CSS_SELECTOR, "div.prod-remove-new")
 
