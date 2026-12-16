@@ -8,9 +8,8 @@ class ProductPage(BasePage):
     ADD_TO_CART = (By.XPATH, "//button[contains(., 'В корзину')]")
     GO_TO_CART = (By.XPATH, "//button[contains(., 'корзин')]")
 
-    def open(self):
-        self.open(config.PRODUCT_URL)
-        return self
+    def open(self, url: str = config.PRODUCT_URL):
+        self.driver.get(url)
 
     def get_title(self) -> str:
         return self.find(self.TITLE).text.strip()
