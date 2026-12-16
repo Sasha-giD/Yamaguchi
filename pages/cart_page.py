@@ -5,7 +5,7 @@ import config
 
 class CartPage(BasePage):
     CART_ITEMS = (By.CSS_SELECTOR, "span.header-cart__counter")
-    ITEM_NAME = (By.CSS_SELECTOR, "a.product__description__name datalayer-click")
+    ITEM_NAME = (By.CSS_SELECTOR, "a.product__description__name")
     ITEM_QUANTITY = (By.CSS_SELECTOR, "div.product__quantity__value number--source")
     EMPTY_CART = (By.CSS_SELECTOR, "p.empty-cart__paragraph")
     REMOVE_BUTTON = (By.CSS_SELECTOR, "div.prod-remove-new")
@@ -19,7 +19,8 @@ class CartPage(BasePage):
         return (element.get_attribute("textContent") or "").strip()
 
     def get_first_item_name(self) -> str:
-        return self.find(self.ITEM_NAME).text.strip()
+        element = self.find_present(self.ITEM_NAME)
+        return (element.get_attribute("textContent") or "").strip()
 
     def get_first_item_quantity(self) -> str:
         element = self.find(self.ITEM_QUANTITY)
