@@ -15,7 +15,8 @@ class CartPage(BasePage):
         return self
 
     def get_header_counter_text(self) -> str:
-        return self.find(self.CART_ITEMS).text.strip()
+        element = self.find_present(self.CART_ITEMS)
+        return (element.get_attribute("textContent") or "").strip()
 
     def get_first_item_name(self) -> str:
         return self.find(self.ITEM_NAME).text.strip()
