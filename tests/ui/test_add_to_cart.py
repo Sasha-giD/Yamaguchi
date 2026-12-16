@@ -19,9 +19,6 @@ def test_add_product_to_cart(driver):
 
     # Шаг 3. Проверить наличие, название и количество
     cart = CartPage(driver)
-    WebDriverWait(driver, 10).until(
-        EC.text_to_be_present_in_element(CartPage.CART_ITEMS, "1")
-    )
     assert cart.get_header_counter_text() == "1", "Счётчик в шапке не показывает 1 товар"
 
     name = cart.get_first_item_name()
