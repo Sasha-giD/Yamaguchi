@@ -6,7 +6,7 @@ import config
 class ProductPage(BasePage):
     TITLE = (By.CSS_SELECTOR, "h1.landing_card-24__name")
     ADD_TO_CART = (By.XPATH, "//button[contains(., 'В корзину')]")
-    GO_TO_CART = (By.XPATH, "//button[contains(., 'корзин')]")
+    GO_TO_CART = (By.LINK_TEXT, "Перейти в корзину")
 
     def open(self, url: str = config.PRODUCT_URL):
         self.driver.get(url)
