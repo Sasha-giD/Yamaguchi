@@ -1,6 +1,7 @@
 import pytest
 import config
 import api.api_client
+import requests
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
@@ -16,7 +17,7 @@ def driver():
     driver.implicitly_wait(5)
     yield driver
     driver.quit()
-    
+
 @pytest.fixture(scope="module")
 def product_page():
     response = requests.get(PRODUCT_URL, headers=HEADERS, timeout=15)
