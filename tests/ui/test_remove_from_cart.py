@@ -16,7 +16,7 @@ def test_remove_product_from_cart(driver):
     assert cart.get_header_counter_text() == "1", "Подготовка не удалась: корзина пуста"
 
     # Удаление товара
-    cart.remove_first_item(confirm=True)
+    cart.remove_first_item()
 
     # Проверка корректности результата
     assert cart.get_header_counter_text() == "0", "В корзине остался элемент после удаления"

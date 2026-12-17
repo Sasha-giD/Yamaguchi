@@ -29,10 +29,7 @@ class CartPage(BasePage):
     def remove_first_item(self):
         self.click(self.REMOVE_BUTTON)
         alert = self.wait.until(EC.alert_is_present())
-        if confirm:
-            alert.accept()      # нажать «ОК»
-        else:
-            alert.dismiss()     # нажать «Отмена»
-
+        alert.accept()      # нажать «ОК»
+    
     def is_empty(self) -> bool:
         return self.is_visible(self.EMPTY_CART)
