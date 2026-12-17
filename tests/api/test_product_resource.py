@@ -18,7 +18,6 @@ def test_required_fields_present(product_page):
 
     title = soup.select_one("h1.landing_card-24__name")
     assert title is not None, "Нет названия товара"
-    assert "XD Robot" in title.get_text(strip=True)
 
     price_tag = soup.find(string=re.compile(r"\d[\d\s]*\s*₽"))
     assert price_tag is not None, "Нет цены"
@@ -33,7 +32,7 @@ def test_field_types_and_values(product_page):
     _, soup = product_page
 
     # name: str, содержит название модели
-    title_text = soup.find("h1.landing_card-24__name").get_text(strip=True)
+    title_text = soup.select_one("h1.landing_card-24__name").get_text(strip=True)
     assert isinstance(title_text, str)
     assert "XD Robot" in title_text
 
