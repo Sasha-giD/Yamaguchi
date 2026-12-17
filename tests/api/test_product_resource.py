@@ -4,8 +4,12 @@ from bs4 import BeautifulSoup
 import pytest
 import config
 import conftest
-import api.api_client
 
+
+@pytest.mark.api
+def test_status_200(product_page):
+    response, _ = product_page
+    assert response.status_code == 200
 
 @pytest.mark.api
 def test_required_fields_present(product_page):
