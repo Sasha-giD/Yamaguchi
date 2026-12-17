@@ -33,4 +33,4 @@ class CartPage(BasePage):
         alert.accept()      # нажать «ОК»
     
     def is_empty(self) -> bool:
-        return self.is_present(self.EMPTY_CART)
+        return self.is_visible(self.EMPTY_CART)
