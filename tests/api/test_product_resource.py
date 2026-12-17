@@ -4,7 +4,6 @@ from bs4 import BeautifulSoup
 import pytest
 import config
 import conftest
-import pages.product_page
 
 
 @pytest.mark.api
@@ -17,7 +16,9 @@ def test_required_fields_present(product_page):
     """Обязательные поля карточки товара есть в разметке."""
     _, soup = product_page
 
-    assert pages.product_page.TITLE is not None, "Нет названия товара"
+    title = soup.select_one("h1.landing_card-24__name")
+    assert title is not None, "Нет названия товара"
+    assert "XD Robot" in title.get_text(strip=True)
 
     price_tag = soup.find(string=re.compile(r"\d[\d\s]*\s*₽"))
     assert price_tag is not None, "Нет цены"
