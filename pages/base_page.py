@@ -19,11 +19,6 @@ class BasePage:
     def click(self, locator):
         self.wait.until(EC.element_to_be_clickable(locator)).click()
 
-    def type(self, locator, text):
-        element = self.find(locator)
-        element.clear()
-        element.send_keys(text)
-
     def is_visible(self, locator) -> bool:
         try:
             self.find(locator)
