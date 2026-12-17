@@ -19,9 +19,16 @@ class BasePage:
     def click(self, locator):
         self.wait.until(EC.element_to_be_clickable(locator)).click()
 
-    def is_visible(self, locator) -> bool:
+    def is_present(self, locator) -> bool:
         try:
-            self.find(locator)
+            self.find_present(locator)
             return True
         except Exception:
             return False
+        
+    # def is_visible(self, locator) -> bool:
+    #     try:
+    #         self.find(locator)
+    #         return True
+    #     except Exception:
+    #         return False
