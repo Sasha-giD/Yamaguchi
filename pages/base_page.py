@@ -26,9 +26,9 @@ class BasePage:
         except Exception:
             return False
         
-    # def is_visible(self, locator) -> bool:
-    #     try:
-    #         self.find(locator)
-    #         return True
-    #     except Exception:
-    #         return False
+    def is_visible(self, locator) -> bool:
+        try:
+            self.find(locator)
+            return True
+        except Exception:
+            return False
