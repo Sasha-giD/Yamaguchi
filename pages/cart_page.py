@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 from pages.base_page import BasePage
 import config
 
@@ -32,5 +33,12 @@ class CartPage(BasePage):
         alert = self.wait.until(EC.alert_is_present())
         alert.accept()      # нажать «ОК»
     
+    def wait_counter_value(self, value: str, timeout: int = 10):
+        """Ждёт, пока счётчик в шапке покажет указанное значение."""
+        WebDriverWait(self.driver, timeout).until(
+            lambda d: self.get_header_counter_text() == value,
+            message=f"Счётчик в шапке так и не показал '{value}' за {timeout} сек."
+        )
+        
     def is_empty(self) -> bool:
         return self.is_visible(self.EMPTY_CART)
