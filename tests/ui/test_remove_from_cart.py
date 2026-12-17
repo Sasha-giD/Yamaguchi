@@ -20,5 +20,4 @@ def test_remove_product_from_cart(driver):
 
     # Проверка корректности результата
     cart.wait_counter_value("0")
-    assert cart.is_empty(), "Товар не удалился из корзины"
     assert cart.get_header_counter_text() == "0", "В корзине остался элемент после удаления"

@@ -39,6 +39,3 @@ class CartPage(BasePage):
             lambda d: self.get_header_counter_text() == value,
             message=f"Счётчик в шапке так и не показал '{value}' за {timeout} сек."
         )
-        
-    def is_empty(self) -> bool:
-        return self.is_visible(self.EMPTY_CART)
