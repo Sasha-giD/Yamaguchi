@@ -9,10 +9,8 @@ import config
 def test_nonexistent_resource():
     """Несуществующий ресурс: сервер корректно сообщает об отсутствии страницы."""
     response = requests.get(
-        config.NONEXISTENT_URL,
-        config.HEADERS,
-        config.TIMEOUT
-    )
+        config.NONEXISTENT_URL, headers=config.HEADERS,
+                            timeout=config.TIMEOUT)
 
     # Сервер не должен отдавать 200 на несуществующий путь:
     # допустимы честный 404 или редирект на страницу ошибки
