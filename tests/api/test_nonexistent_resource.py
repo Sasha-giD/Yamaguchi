@@ -6,7 +6,7 @@ import config
 
 
 @pytest.mark.api
-def test_nonexistent_resource(api):
+def test_nonexistent_resource():
     """Несуществующий ресурс: сервер корректно сообщает об отсутствии страницы."""
     response = requests.get(
         config.NONEXISTENT_URL,
