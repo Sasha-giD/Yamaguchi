@@ -24,7 +24,7 @@ def test_required_fields_present(product_page):
 
     price_candidates = soup.select("[class*=price], [id*=price], [class*=cost]")
     for price_setting in price_candidates:
-        classes = " ".join(el.get("class", [])) + " " + (el.get("id") or "")
+        classes = " ".join(price_setting.get("class", [])) + " " + (price_setting.get("id") or "")
         if "landing_card-24__price" in classes:
             assert price_setting is not None, "Нет цены"
 
