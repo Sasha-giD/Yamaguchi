@@ -15,9 +15,6 @@ def test_required_fields_present(product_page):
     title = soup.select_one("h1.landing_card-24__name")
     assert title is not None, "Нет названия товара"
 
-    # price_tag = soup.find(string=re.compile(r"\d[\d\s]*\s*₽"))
-    # assert price_tag is not None, "Нет цены"
-
     price_candidates = soup.select("[class*=price]")
     for price_setting in price_candidates:
         classes = " ".join(price_setting.get("class", [])) + " "
