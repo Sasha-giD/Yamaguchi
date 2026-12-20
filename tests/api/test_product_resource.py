@@ -38,10 +38,3 @@ def test_field_types_and_values(product_page):
     title_text = soup.select_one("h1.landing_card-24__name").get_text(strip=True)
     assert isinstance(title_text, str)
     assert "XD Robot" in title_text
-
-    # price: извлекаем из текста «5 200 000 ₽» число и проверяем тип
-    # price_text = soup.find(
-    #     string=re.compile(r"\d[\d\s]*\s*₽")).strip()
-    # price_value = int(re.sub(r"[^\d]", "", price_text))
-    # assert isinstance(price_value, int)
-    # assert price_value > 0
