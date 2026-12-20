@@ -1,9 +1,5 @@
 import re
-# import requests
-# from bs4 import BeautifulSoup
 import pytest
-# import config
-# import conftest
 
 
 @pytest.mark.api
@@ -22,9 +18,9 @@ def test_required_fields_present(product_page):
     # price_tag = soup.find(string=re.compile(r"\d[\d\s]*\s*₽"))
     # assert price_tag is not None, "Нет цены"
 
-    price_candidates = soup.select("[class*=price], [id*=price], [class*=cost]")
+    price_candidates = soup.select("[class*=price]")
     for price_setting in price_candidates:
-        classes = " ".join(price_setting.get("class", [])) + " " + (price_setting.get("id") or "")
+        classes = " ".join(price_setting.get("class", [])) + " "
         if "landing_card-24__price" in classes:
             assert price_setting is not None, "Нет цены"
 
